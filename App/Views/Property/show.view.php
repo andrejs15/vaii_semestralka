@@ -1,80 +1,47 @@
 <?php
 /** @var \App\Models\Property $property */
+/** @var \App\Models\PropertyType|null $propertyType */
 /** @var \Framework\Support\LinkGenerator $link */
-
 ?>
 
-<main class="property-detail">
+<main class="entity-page">
+    <section class="entity-card">
+        <div class="entity-header">
+            <div>
+                <a class="back-link" href="<?= $link->url('home.index') ?>">← Späť na ponuky</a>
+                <h1><?= htmlspecialchars($property->title) ?></h1>
+            </div>
 
-    <section class="property-detail-card">
+            <a class="primary-button"
+               href="<?= $link->url('property.edit', ['id' => $property->id]) ?>">
+                Upraviť
+            </a>
+        </div>
 
-        <a href="<?= $link->url('home.index') ?>">
-            ← Späť
-        </a>
+        <p class="price"><?= number_format((int)$property->price, 0, ',', ' ') ?> €</p>
 
-        <h1>
-            <?= $property->title ?>
-        </h1>
-
-        <p class="price">
-            <?= number_format($property->price, 0, ',', ' ') ?> €
-        </p>
-
-        <p>
-            <strong>Lokalita:</strong>
-            <?= $property->location ?>
-        </p>
-
-        <p>
-            <strong>Typ:</strong>
-            <?= $property->propertyType ?>
-        </p>
-
-        <p>
-            <strong>Štýl:</strong>
-            <?= $property->styleOfHome ?>
-        </p>
-
-        <div class="property-meta">
-            <span>
-                🛏 <?= $property->rooms ?> izieb
-            </span>
-
-            <span>
-                🛁 <?= $property->baths ?> kúpeľní
-            </span>
-
-            <span>
-                ↔ <?= $property->size ?> m²
-            </span>
+        <div class="detail-grid">
+            <p><strong>Lokalita:</strong> <?= htmlspecialchars($property->location) ?></p>
+            <p>
+                <strong>Typ:</strong>
+                <?php if ($propertyType !== null) { ?>
+                    <a class="text-link"
+                       href="<?= $link->url('propertyType.show', ['id' => $propertyType->id]) ?>">
+                        <?= htmlspecialchars($propertyType->name) ?>
+                    </a>
+                <?php } else { ?>
+                    Bez typu
+                <?php } ?>
+            </p>
+            <p><strong>Štýl:</strong> <?= htmlspecialchars($property->styleOfHome) ?></p>
+            <p><strong>Izby:</strong> <?= (int)$property->rooms ?></p>
+            <p><strong>Kúpeľne:</strong> <?= (int)$property->baths ?></p>
+            <p><strong>Rozloha:</strong> <?= (int)$property->size ?> m²</p>
         </div>
 
         <section class="property-description">
-
-            <h2>
-                Popis
-            </h2>
-
-            <p>
-                <?= $property->description ?>
-            </p>
-
+            <h2>Popis</h2>
+            <p><?= nl2br(htmlspecialchars($property->description)) ?></p>
         </section>
-
-        <div class="property-actions">
-
-            <a
-                href="<?= $link->url(
-                    'property.edit',
-                    ['id' => $property->id]
-                ) ?>"
-                class="primary-button"
-            >
-                Upraviť
-            </a>
-
-        </div>
-
     </section>
-
 </main>

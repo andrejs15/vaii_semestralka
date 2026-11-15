@@ -9,15 +9,14 @@ class Property extends Model
     protected static ?string $tableName = 'properties';
 
     public ?int $id = null;
-
     public ?string $title = null;
     public ?int $price = null;
     public ?string $location = null;
     public ?string $description = null;
-    public ?int $rooms = 0;
+    public ?int $rooms = null;
     public ?int $baths = null;
     public ?int $size = null;
-    public ?string $propertyType = null;
+    public ?int $propertyTypeId = null;
     public ?string $styleOfHome = null;
 
     protected static ?array $fillable = [
@@ -28,8 +27,12 @@ class Property extends Model
         'rooms',
         'baths',
         'size',
-        'propertyType',
+        'propertyTypeId',
         'styleOfHome',
     ];
-}
 
+    public function propertyType(): ?PropertyType
+    {
+        return $this->getOneRelated(PropertyType::class);
+    }
+}

@@ -2,31 +2,42 @@
 
 namespace App\Controllers;
 
+use App\Models\Property;
+use App\Models\PropertyType;
 use Framework\Core\BaseController;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
-use App\Models\Property;
 
 class PropertyController extends BaseController
 {
-    public function index(Request $request): Response{
-        return $this->redirect('?c=home&a=index');
+    public function index(Request $request): Response
+    {
+        return $this->redirect($this->url('home.index'));
     }
 
-    public function create(Request $request): Response{
-        return $this->html();
+    public function create(Request $request): Response
+    {
+        return $this->html([
+            'propertyTypes' => PropertyType::getAll(null, [], 'name ASC'),
+        ]);
     }
 
-    public function show (Request $request): Response{
-        $id = $request->value('id');
-        $property = Property::getOne($id);
+    public function show(Request $request): Response
+    {
+        $property = Property::getOne($request->value('id'));
+
         if ($property === null) {
             return $this->redirect($this->url('home.index'));
         }
-        return $this->html(['property' => $property]);
+
+        return $this->html([
+            'property' => $property,
+            'propertyType' => $property->propertyType(),
+        ]);
     }
 
-    public function store (Request $request): Response {
+    public function store(Request $request): Response
+    {
         if (!$request->isPost()) {
             return $this->redirect($this->url('property.create'));
         }
@@ -34,46 +45,54 @@ class PropertyController extends BaseController
         $property = new Property();
         $property->setFromRequest($request);
         $property->save();
+
         return $this->redirect($this->url('home.index'));
     }
 
-    public function edit (Request $request): Response {
-        $id = $request->value('id');
-        $property = Property::getOne($id);
+    public function edit(Request $request): Response
+    {
+        $property = Property::getOne($request->value('id'));
+
         if ($property === null) {
             return $this->redirect($this->url('home.index'));
         }
-        return $this->html(['property' => $property]);
+
+        return $this->html([
+            'property' => $property,
+            'propertyTypes' => PropertyType::getAll(null, [], 'name ASC'),
+        ]);
     }
 
-    public function update (Request $request): Response {
+    public function update(Request $request): Response
+    {
         if (!$request->isPost()) {
             return $this->redirect($this->url('home.index'));
         }
-        $id = $request->value('id');
-        $property = Property::getOne($id);
+
+        $property = Property::getOne($request->value('id'));
+
         if ($property === null) {
             return $this->redirect($this->url('home.index'));
         }
 
         $property->setFromRequest($request);
         $property->save();
+
         return $this->redirect($this->url('home.index'));
     }
 
-    public function delete (Request $request): Response {
+    public function delete(Request $request): Response
+    {
         if (!$request->isPost()) {
             return $this->redirect($this->url('home.index'));
         }
 
-        $id = $request->value('id');
-        $property = Property::getOne($id);
-        if ($property === null) {
-            return $this->redirect($this->url('home.index'));
+        $property = Property::getOne($request->value('id'));
+
+        if ($property !== null) {
+            $property->delete();
         }
 
-        $property->delete();
         return $this->redirect($this->url('home.index'));
-
     }
 }
