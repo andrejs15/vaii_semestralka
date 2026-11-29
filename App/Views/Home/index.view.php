@@ -64,7 +64,7 @@
             <div class="two-fields">
 
                 <select class="select-field" id="min-price">
-                    <option>Any</option>
+                    <option value="">Any</option>
                     <option value="100000">100 000 €</option>
                     <option value="150000">150 000 €</option>
                     <option value="250000">250 000 €</option>
@@ -72,7 +72,7 @@
                 </select>
 
                 <select class="select-field" id="max-price">
-                    <option>Any</option>
+                    <option value="">Any</option>
                     <option value="150000">150 000 €</option>
                     <option value="250000">250 000 €</option>
                     <option value="500000">500 000 €</option>
@@ -89,16 +89,17 @@
             <div class="two-fields">
 
                 <select class="select-field" id="min-rooms">
-                    <option>Any</option>
+                    <option value="">Any</option>
                     <option value="1">1</option>
                     <option value="2">2</option>
                     <option value="3">3</option>
                 </select>
 
                 <select class="select-field" id="max-rooms">
-                    <option>Any</option>
+                    <option value="">Any</option>
                     <option value="1">1</option>
                     <option value="2">2</option>
+                    <option value="3">3</option>
                 </select>
 
             </div>
@@ -140,7 +141,7 @@
             <label class="sort">
                 Sort by:
 
-                <select>
+                <select id="sort-properties">
                     <option value="newest">Newest</option>
                     <option value="oldest">Oldest</option>
                     <option value="popular">Popular</option>
@@ -162,7 +163,7 @@
                      data-baths="<?= $property->baths ?>"
                      data-size="<?= $property->size ?>"
                      data-style="<?= $property->styleOfHome ?>"
-                     data-type="<?= $propertyType->name ?>">
+                     data-type="<?= $propertyType->name ?? '' ?>">
                 <a href="<?= $link->url('property.show', ['id' => $property->id]) ?>">
                     <div class="image-placeholder">
 
