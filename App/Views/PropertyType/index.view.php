@@ -8,7 +8,6 @@
         <div class="entity-header">
             <div>
                 <h1>Typy nehnuteľností</h1>
-                <p>Správa databázovej entity PropertyType a jej prepojení na nehnuteľnosti.</p>
             </div>
 
             <a class="primary-button" href="<?= $link->url('propertyType.create') ?>">
@@ -32,10 +31,10 @@
                         <td>
                             <a class="text-link"
                                href="<?= $link->url('propertyType.show', ['id' => $propertyType->id]) ?>">
-                                <?= htmlspecialchars($propertyType->name) ?>
+                                <?= $propertyType->name ?>
                             </a>
                         </td>
-                        <td><?= htmlspecialchars($propertyType->description ?? '') ?></td>
+                        <td><?= $propertyType->description ?? '' ?></td>
                         <td><?= count($propertyType->properties()) ?></td>
                         <td>
                             <div class="inline-actions">

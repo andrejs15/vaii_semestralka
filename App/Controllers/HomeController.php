@@ -6,6 +6,7 @@ use Framework\Core\BaseController;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
 use App\Models\Property;
+use App\Models\PropertyType;
 
 /**
  * Class HomeController
@@ -40,7 +41,8 @@ class HomeController extends BaseController
      */
     public function index(Request $request): Response
     {
-        return $this->html(['properties' => Property::getAll(null,[], 'id DESC')]);
+        return $this->html(['properties' => Property::getAll(null,[], 'id DESC'),
+            'propertyTypes' => PropertyType::getAll(null, [], 'name ASC')]);
     }
 
     /**

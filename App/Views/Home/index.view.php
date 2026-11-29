@@ -1,6 +1,7 @@
 <?php
 /** @var \Framework\Support\LinkGenerator $link */
 /** @var \App\Models\Property[] $properties */
+/** @var \App\Models\PropertyType[] $propertyTypes */
 ?>
 
 <main class="application-layout">
@@ -8,32 +9,19 @@
     <aside class="filters">
         <div class="filters-header">
             <h2>Filters</h2>
-            <a class="reset" href="#">Reset filters</a>
+            <a class="reset" href="#" id="reset-filters">Reset filters</a>
         </div>
 
         <section class="filter-group">
             <h3>Property type</h3>
 
             <div class="check-list">
+                <?php foreach($propertyTypes as $propertyType) { ?>
                 <label>
-                    <input type="checkbox">
-                    Apartment
+                    <input type="checkbox" class="js-type-filter" value="<?= $propertyType->name ?>">
+                    <?= $propertyType->name ?>
                 </label>
-
-                <label>
-                    <input type="checkbox">
-                    Cabin
-                </label>
-
-                <label>
-                    <input type="checkbox">
-                    House
-                </label>
-
-                <label>
-                    <input type="checkbox">
-                    Villa
-                </label>
+                <?php } ?>
             </div>
         </section>
 
@@ -43,23 +31,28 @@
 
             <div class="check-list">
                 <label>
-                    <input type="checkbox">
+                    <input type="checkbox" value="A-Frame" class="js-style-filter">
                     A-Frame
                 </label>
 
                 <label>
-                    <input type="checkbox">
+                    <input type="checkbox" value="Bungalow" class="js-style-filter">
                     Bungalow
                 </label>
 
                 <label>
-                    <input type="checkbox">
+                    <input type="checkbox" value="Cottage" class="js-style-filter">
                     Cottage
                 </label>
 
                 <label>
-                    <input type="checkbox">
+                    <input type="checkbox" value="Dome" class="js-style-filter">
                     Dome
+                </label>
+
+                <label>
+                    <input type="checkbox" class="js-style-filter" value="Spanish">
+                    Spanish
                 </label>
             </div>
         </section>
@@ -70,14 +63,20 @@
 
             <div class="two-fields">
 
-                <select class="select-field">
+                <select class="select-field" id="min-price">
                     <option>Any</option>
-                    <option>150 000 €</option>
+                    <option value="100000">100 000 €</option>
+                    <option value="150000">150 000 €</option>
+                    <option value="250000">250 000 €</option>
+                    <option value="500000">500 000 €</option>
                 </select>
 
-                <select class="select-field">
+                <select class="select-field" id="max-price">
                     <option>Any</option>
-                    <option>500 000 €</option>
+                    <option value="150000">150 000 €</option>
+                    <option value="250000">250 000 €</option>
+                    <option value="500000">500 000 €</option>
+                    <option value="1000000">1 000 000 €</option>
                 </select>
 
             </div>
@@ -89,17 +88,17 @@
 
             <div class="two-fields">
 
-                <select class="select-field">
+                <select class="select-field" id="min-rooms">
                     <option>Any</option>
-                    <option>1</option>
-                    <option>2</option>
-                    <option>3</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
                 </select>
 
-                <select class="select-field">
+                <select class="select-field" id="max-rooms">
                     <option>Any</option>
-                    <option>1</option>
-                    <option>2</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
                 </select>
 
             </div>
@@ -142,18 +141,28 @@
                 Sort by:
 
                 <select>
-                    <option>Newest</option>
-                    <option>Oldest</option>
-                    <option>Popular</option>
+                    <option value="newest">Newest</option>
+                    <option value="oldest">Oldest</option>
+                    <option value="popular">Popular</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
                 </select>
             </label>
 
         </div>
 
 
-        <div class="card-grid">
-            <?php foreach ($properties as $property) { ?>
-            <article class="property-card">
+        <div class="card-grid" id="property-grid">
+            <?php foreach ($properties as $property) {
+                $propertyType = $property->propertyType();
+                ?>
+            <article class="property-card" data-id="<?= $property->id ?>"
+                     data-price="<?= $property->price ?>"
+                     data-rooms="<?= $property->rooms ?>"
+                     data-baths="<?= $property->baths ?>"
+                     data-size="<?= $property->size ?>"
+                     data-style="<?= $property->styleOfHome ?>"
+                     data-type="<?= $propertyType->name ?>">
                 <a href="<?= $link->url('property.show', ['id' => $property->id]) ?>">
                     <div class="image-placeholder">
 
@@ -189,6 +198,9 @@
         </article>
         <?php } ?>
         </div>
+        <p id="no-results" hidden>
+            Žiadne nehnuteľnosti nezodpovedajú zvoleným filtrom.
+        </p>
     </section>
 
 
