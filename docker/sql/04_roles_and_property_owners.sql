@@ -5,7 +5,7 @@ UPDATE users
 SET role = 'admin'
 WHERE username = 'admin';
 
-INSERT INTO users (username, passwordHash, name, role)
+INSERT IGNORE INTO users (username, passwordHash, name, role)
 VALUES (
     'testuser',
     '$2y$12$kB7TTImGGxYP2Uy0IyPm8.5Lr2fuWsWIIGSlrQ7pzcRuS9IBvsmfy',
