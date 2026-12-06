@@ -7,7 +7,7 @@ Andrej Serdel
 ## Stručný opis projektu
 RealEstate je webová aplikácia určená pre záujemcov o bývanie a slúži na prehliadanie, filtrovanie a správu ponúk nehnuteľností.
 
-Aplikácia rozlišuje návštevníka, registrovaného používateľa a správcu. Registrovaný používateľ môže vytvárať vlastné ponuky a spravovať iba svoje ponuky. Správca môže spravovať všetky ponuky a typy nehnuteľností.
+Aplikácia rozlišuje verejne dostupnú časť, registrovaných používateľov a správcu. Registrovaný používateľ môže vytvárať vlastné ponuky a spravovať iba svoje ponuky. Správca môže spravovať všetky ponuky a typy nehnuteľností.
 
 ## Testovacie používateľské účty
 
@@ -21,7 +21,7 @@ Aplikácia rozlišuje návštevníka, registrovaného používateľa a správcu.
 - Heslo: `user123`
 - Rola: `user`
 
-Nové účty vytvorené registráciou automaticky dostanú rolu `user`.
+Nové účty vytvorené cez registráciu automaticky dostanú rolu `user`.
 
 ## Role v projekte
 
@@ -29,18 +29,40 @@ Nové účty vytvorené registráciou automaticky dostanú rolu `user`.
 Neprihlásený používateľ môže prezerať zoznam nehnuteľností, zobrazovať ich detail a používať dostupné filtrovanie a zoraďovanie. Nemôže vytvárať, upravovať ani odstraňovať ponuky.
 
 ### Registrovaný používateľ
-Prihlásený používateľ s rolou `user` môže vytvárať nové ponuky, zobrazovať zoznam svojich ponúk a upravovať alebo odstraňovať iba ponuky, ktorých je vlastníkom. Nemôže spravovať typy nehnuteľností ani cudzie ponuky.
+Prihlásený používateľ s rolou `user` môže vytvárať nové ponuky nehnuteľností, zobrazovať zoznam svojich ponúk a upravovať alebo odstraňovať iba ponuky, ktorých je vlastníkom. Nemôže spravovať typy nehnuteľností ani cudzie ponuky.
 
 ### Správca
-Používateľ s rolou `admin` môže upravovať a odstraňovať ľubovoľnú ponuku a môže vytvárať, upravovať a odstraňovať typy nehnuteľností. Má tiež prístup do chránenej administrátorskej časti.
+Používateľ s rolou `admin` môže upravovať a odstraňovať ľubovoľnú ponuku v systéme a môže vytvárať, upravovať a odstraňovať typy nehnuteľností. Má tiež prístup do chránenej administrátorskej časti.
+
+## Prípady použitia podľa rolí
+
+### Návštevník
+- zobrazí zoznam aktuálne ponúkaných nehnuteľností,
+- otvorí detail konkrétnej nehnuteľnosti,
+- vyfiltruje nehnuteľnosti podľa zvolených kritérií,
+- zoradí ponuky podľa ceny alebo času pridania,
+- môže sa prihlásiť alebo vytvoriť používateľský účet.
+
+### Registrovaný používateľ
+- prihlási sa a odhlási zo svojho účtu,
+- pridá novú ponuku nehnuteľnosti,
+- zobrazí si zoznam vlastných ponúk,
+- upraví údaje svojej existujúcej ponuky,
+- odstráni svoju ponuku.
+
+### Správca
+- zobrazí a upraví ľubovoľnú ponuku v systéme,
+- odstráni ľubovoľnú ponuku,
+- pridáva, upravuje a odstraňuje typy nehnuteľností,
+- má prístup k chránenej administrátorskej časti aplikácie.
 
 ## Implementované entity
 
 ### Používateľ
-Obsahuje identifikátor, používateľské meno, meno, heslo uložené vo forme bezpečného hashu a rolu.
+Reprezentuje používateľský účet. Obsahuje identifikátor, používateľské meno, meno, heslo uložené vo forme bezpečného hashu a rolu.
 
 ### Nehnuteľnosť
-Obsahuje názov, cenu, lokalitu, popis, počet izieb, počet kúpeľní, rozlohu, štýl bývania, typ nehnuteľnosti a vlastníka.
+Hlavná entita aplikácie reprezentujúca jednu ponuku nehnuteľnosti. Obsahuje názov, cenu, lokalitu, popis, počet izieb, počet kúpeľní, rozlohu, štýl bývania, typ nehnuteľnosti a vlastníka.
 
 ### Typ nehnuteľnosti
 Číselníková entita určujúca druh nehnuteľnosti, napríklad dom, byt, vila alebo chata.
