@@ -9,6 +9,7 @@ class Property extends Model
     protected static ?string $tableName = 'properties';
 
     public ?int $id = null;
+    public ?int $userId = null;
     public ?string $title = null;
     public ?int $price = null;
     public ?string $location = null;
