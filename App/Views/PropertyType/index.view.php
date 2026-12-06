@@ -3,7 +3,7 @@
 /** @var \Framework\Support\LinkGenerator $link */
 /** @var \Framework\Auth\AppUser $user */
 
-$isAdmin = $user->isLoggedIn() && $user->isAdmin();
+$isAdmin = $isAdmin && $user->isAdmin();
 ?>
 
 <main class="entity-page">
