@@ -2,6 +2,7 @@
 /** @var \Framework\Support\LinkGenerator $link */
 /** @var \App\Models\Property[] $properties */
 /** @var \App\Models\PropertyType[] $propertyTypes */
+/** @var \Framework\Auth\AppUser $user */
 ?>
 
 <main class="application-layout">
@@ -185,6 +186,7 @@
                         </div>
                     </div>
                 </a>
+                <?php if ($user->isLoggedIn()) { ?>
                 <a href="<?= $link->url('property.edit', ['id' => $property->id]) ?>">
                     Upraviť
                 </a>
@@ -196,6 +198,7 @@
                         Vymazať
                     </button>
                 </form>
+                <?php } ?>
         </article>
         <?php } ?>
         </div>

@@ -2,6 +2,7 @@
 /** @var \App\Models\PropertyType $propertyType */
 /** @var \App\Models\Property[] $properties */
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var \Framework\Auth\AppUser $user */
 ?>
 
 <main class="entity-page">
@@ -13,10 +14,12 @@
                 <p><?= nl2br(htmlspecialchars($propertyType->description ?? '')) ?></p>
             </div>
 
-            <a class="primary-button"
-               href="<?= $link->url('propertyType.edit', ['id' => $propertyType->id]) ?>">
-                Upraviť typ
-            </a>
+            <?php if ($user->isLoggedIn()) { ?>
+                <a class="primary-button"
+                   href="<?= $link->url('propertyType.edit', ['id' => $propertyType->id]) ?>">
+                    Upraviť typ
+                </a>
+            <?php } ?>
         </div>
 
         <section class="relation-section">

@@ -27,10 +27,39 @@
         </nav>
 
         <div class="header-actions">
-            <a class="primary-button" href="<?= $link->url('property.create') ?>">
-                + Add Listing
-            </a>
-            <div class="avatar">U</div>
+
+            <?php if ($user->isLoggedIn()) { ?>
+
+                <a
+                        class="primary-button"
+                        href="<?= $link->url('property.create') ?>"
+                >
+                    + Add Listing
+                </a>
+
+                <span>
+            <?= e($user->getName()) ?>
+        </span>
+
+                <a href="<?= $link->url('auth.logout') ?>">
+                    Odhlásiť
+                </a>
+
+            <?php } else { ?>
+
+                <a href="<?= $link->url('auth.login') ?>">
+                    Prihlásiť
+                </a>
+
+                <a
+                        class="primary-button"
+                        href="<?= $link->url('auth.register') ?>"
+                >
+                    Registrovať
+                </a>
+
+            <?php } ?>
+
         </div>
     </header>
 
@@ -51,9 +80,29 @@
 
         <section class="footer-column">
             <h3>Môj účet</h3>
-            <a href="#">Prihlásenie</a>
-            <a href="#">Registrácia</a>
-            <a href="#">Moje ponuky</a>
+
+            <?php if ($user->isLoggedIn()) { ?>
+
+                <p>
+                    <?= e($user->getName()) ?>
+                </p>
+
+                <a href="<?= $link->url('auth.logout') ?>">
+                    Odhlásiť
+                </a>
+
+            <?php } else { ?>
+
+                <a href="<?= $link->url('auth.login') ?>">
+                    Prihlásenie
+                </a>
+
+                <a href="<?= $link->url('auth.register') ?>">
+                    Registrácia
+                </a>
+
+            <?php } ?>
+
         </section>
 
         <section class="footer-column">

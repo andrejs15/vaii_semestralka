@@ -8,6 +8,15 @@ Andrej Serdel
 RealEstate je webová aplikácia určená pre záujemcov o bývanie a slúži na prehliadanie, vyhľadávanie a správu ponúk nehnuteľností. Jej cieľom je umožniť návštevníkom jednoducho prezerať dostupné nehnuteľnosti a zobrazovať ich detailné informácie, napríklad cenu, lokalitu, počet izieb, rozlohu, typ nehnuteľnosti, štýl bývania, prvky prístupnosti a fotografie.
 Registrovaní používatelia budú môcť pridávať vlastné ponuky nehnuteľností, upravovať ich a odstraňovať. Správca aplikácie bude mať rozšírené oprávnenia na správu obsahu a pomocných číselníkov. Aplikácia bude rozlišovať verejne dostupnú časť a časť prístupnú iba po prihlásení.
 
+## Testovací používateľ
+
+Pre overenie autentifikácie a autorizácie je možné použiť tento účet:
+
+- Používateľské meno: `admin`
+- Heslo: `admin123`
+
+Prihlásený používateľ môže pridávať, upravovať a odstraňovať nehnuteľnosti a typy nehnuteľností. Neprihlásený používateľ môže ponuky a ich detaily iba prezerať.
+
 ## Role v projekte
 ### Návštevník 
 – neprihlásený používateľ. Môže prezerať zoznam nehnuteľností, zobrazovať ich detail a používať dostupné vyhľadávanie, filtrovanie a zoraďovanie. Nemôže vytvárať ani upravovať ponuky.

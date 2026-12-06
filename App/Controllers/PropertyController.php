@@ -10,6 +10,16 @@ use Framework\Http\Responses\Response;
 
 class PropertyController extends BaseController
 {
+
+    public function authorize(Request $request, string $action): bool
+    {
+        if(in_array($action, ['index', 'show'])) {
+            return true;
+        }
+
+        return $this->user->isLoggedIn();
+    }
+
     public function index(Request $request): Response
     {
         return $this->redirect($this->url('home.index'));

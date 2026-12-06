@@ -1,6 +1,7 @@
 <?php
 /** @var \App\Models\PropertyType[] $propertyTypes */
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var \Framework\Auth\AppUser $user */
 ?>
 
 <main class="entity-page">
@@ -10,9 +11,11 @@
                 <h1>Typy nehnuteľností</h1>
             </div>
 
-            <a class="primary-button" href="<?= $link->url('propertyType.create') ?>">
-                + Pridať typ
-            </a>
+            <?php if ($user->isLoggedIn()) { ?>
+                <a class="primary-button" href="<?= $link->url('propertyType.create') ?>">
+                    + Pridať typ
+                </a>
+            <?php } ?>
         </div>
 
         <div class="entity-table-wrap">
@@ -37,17 +40,19 @@
                         <td><?= $propertyType->description ?? '' ?></td>
                         <td><?= count($propertyType->properties()) ?></td>
                         <td>
-                            <div class="inline-actions">
-                                <a class="secondary-button"
-                                   href="<?= $link->url('propertyType.edit', ['id' => $propertyType->id]) ?>">
-                                    Upraviť
-                                </a>
+                            <?php if ($user->isLoggedIn()) { ?>
+                                <div class="inline-actions">
+                                    <a class="secondary-button"
+                                       href="<?= $link->url('propertyType.edit', ['id' => $propertyType->id]) ?>">
+                                        Upraviť
+                                    </a>
 
-                                <form action="<?= $link->url('propertyType.delete', ['id' => $propertyType->id]) ?>"
-                                      method="POST">
-                                    <button class="danger-button" type="submit">Vymazať</button>
-                                </form>
-                            </div>
+                                    <form action="<?= $link->url('propertyType.delete', ['id' => $propertyType->id]) ?>"
+                                          method="POST">
+                                        <button class="danger-button" type="submit">Vymazať</button>
+                                    </form>
+                                </div>
+                            <?php } ?>
                         </td>
                     </tr>
                 <?php } ?>

@@ -2,6 +2,7 @@
 /** @var \App\Models\Property $property */
 /** @var \App\Models\PropertyType|null $propertyType */
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var \Framework\Auth\AppUser $user */
 ?>
 
 <main class="entity-page">
@@ -12,10 +13,12 @@
                 <h1><?= htmlspecialchars($property->title) ?></h1>
             </div>
 
-            <a class="primary-button"
-               href="<?= $link->url('property.edit', ['id' => $property->id]) ?>">
-                Upraviť
-            </a>
+            <?php if ($user->isLoggedIn()) { ?>
+                <a class="primary-button"
+                   href="<?= $link->url('property.edit', ['id' => $property->id]) ?>">
+                    Upraviť
+                </a>
+            <?php } ?>
         </div>
 
         <p class="price"><?= number_format((int)$property->price, 0, ',', ' ') ?> €</p>

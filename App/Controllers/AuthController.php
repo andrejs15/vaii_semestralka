@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Configuration;
+use \App\Models\User;
 use Exception;
 use Framework\Core\BaseController;
 use Framework\Http\Request;
@@ -69,5 +70,65 @@ class AuthController extends BaseController
     {
         $this->app->getAuthenticator()->logout();
         return $this->html();
+    }
+
+    public function register(Request $request): Response
+    {
+        return $this->html();
+    }
+    public function storeRegister(Request $request): Response
+    {
+        $username = trim((string)$request->value('username'));
+        $name = trim((string)$request->value('name'));
+        $password = (string)$request->value('password');
+        $passwordConfirmation = (string)$request->value('passwordConfirmation');
+
+        if (
+            $username === '' ||
+            $name === '' ||
+            $password === '' ||
+            $passwordConfirmation === ''
+        ) {
+            return $this->html(
+                ['message' => 'Všetky polia sú povinné.'],
+                'register'
+            );
+        }
+
+        if ($password !== $passwordConfirmation) {
+            return $this->html(
+                ['message' => 'Heslá sa nezhodujú.'],
+                'register'
+            );
+        }
+
+        $existingUsers = User::getAll(
+            'username = ?',
+            [$username],
+            null,
+            1
+        );
+
+        if (count($existingUsers) > 0) {
+            return $this->html(
+                ['message' => 'Používateľ s týmto menom už existuje.'],
+                'register'
+            );
+        }
+
+        $user = new User();
+
+        $user->username = $username;
+        $user->name = $name;
+        $user->passwordHash = password_hash(
+            $password,
+            PASSWORD_DEFAULT
+        );
+
+        $user->save();
+
+        return $this->redirect(
+            $this->url('auth.login')
+        );
     }
 }

@@ -10,6 +10,14 @@ use Framework\Http\Responses\Response;
 
 class PropertyTypeController extends BaseController
 {
+    public function authorize(Request $request, string $action): bool
+    {
+        if (in_array($action, ['index', 'show'], true)) {
+            return true;
+        }
+
+        return $this->user->isLoggedIn();
+    }
     public function index(Request $request): Response
     {
         return $this->html([
