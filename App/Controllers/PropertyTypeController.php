@@ -16,8 +16,9 @@ class PropertyTypeController extends BaseController
             return true;
         }
 
-        return $this->user->isLoggedIn();
+        return $this->user->isLoggedIn() && $this->user->isAdmin();
     }
+
     public function index(Request $request): Response
     {
         return $this->html([
