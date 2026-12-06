@@ -3,6 +3,13 @@
 /** @var \App\Models\PropertyType|null $propertyType */
 /** @var \Framework\Support\LinkGenerator $link */
 /** @var \Framework\Auth\AppUser $user */
+
+$canManage = false;
+
+if ($user->isLoggedIn()) {
+    $canManage = $user->isAdmin()
+        || (int)$property->userId === $user->getId();
+}
 ?>
 
 <main class="entity-page">
@@ -13,7 +20,7 @@
                 <h1><?= htmlspecialchars($property->title) ?></h1>
             </div>
 
-            <?php if ($user->isLoggedIn()) { ?>
+            <?php if ($canManage) { ?>
                 <a class="primary-button"
                    href="<?= $link->url('property.edit', ['id' => $property->id]) ?>">
                     Upraviť
