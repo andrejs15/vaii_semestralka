@@ -97,6 +97,7 @@ class AuthController extends BaseController
             $password,
             PASSWORD_DEFAULT
         );
+
         $user->save();
 
         return $this->redirect($this->url('auth.login'));
