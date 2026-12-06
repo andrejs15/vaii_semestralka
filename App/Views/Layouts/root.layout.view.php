@@ -38,7 +38,10 @@ $isAdmin = $user->isLoggedIn() && $user->isAdmin();
         <div class="header-actions">
             <?php if ($user->isLoggedIn()) { ?>
 
-                <a class="primary-button" href="<?= $link->url('property.create') ?>">
+                <a
+                    class="primary-button"
+                    href="<?= $link->url('property.create') ?>"
+                >
                     + Add Listing
                 </a>
 
@@ -59,7 +62,10 @@ $isAdmin = $user->isLoggedIn() && $user->isAdmin();
                     Prihlásiť
                 </a>
 
-                <a class="primary-button" href="<?= $link->url('auth.register') ?>">
+                <a
+                    class="primary-button"
+                    href="<?= $link->url('auth.register') ?>"
+                >
                     Registrovať
                 </a>
 
