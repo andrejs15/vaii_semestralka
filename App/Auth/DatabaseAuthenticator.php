@@ -10,7 +10,7 @@ class DatabaseAuthenticator extends SessionAuthenticator
 {
     protected function authenticate(string $username, string $password): ?IIdentity
     {
-        $user = User::getAll('userName = ?', [$username], null, 1);
+        $user = User::getAll('username = ?', [$username], null, 1);
 
         $user = $user[0] ?? null;
 

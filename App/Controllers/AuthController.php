@@ -78,6 +78,10 @@ class AuthController extends BaseController
     }
     public function storeRegister(Request $request): Response
     {
+        if (!$request->isPost()) {
+            return $this->redirect($this->url('auth.register'));
+        }
+
         $username = trim((string)$request->value('username'));
         $name = trim((string)$request->value('name'));
         $password = (string)$request->value('password');
