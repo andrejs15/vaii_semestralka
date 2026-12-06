@@ -2,6 +2,8 @@
 /** @var \App\Models\PropertyType[] $propertyTypes */
 /** @var \Framework\Support\LinkGenerator $link */
 /** @var \Framework\Auth\AppUser $user */
+
+$isAdmin = $user->isLoggedIn() && $user->isAdmin();
 ?>
 
 <main class="entity-page">
@@ -11,7 +13,7 @@
                 <h1>Typy nehnuteľností</h1>
             </div>
 
-            <?php if ($user->isLoggedIn()) { ?>
+            <?php if ($isAdmin) { ?>
                 <a class="primary-button" href="<?= $link->url('propertyType.create') ?>">
                     + Pridať typ
                 </a>
@@ -25,7 +27,9 @@
                     <th>Názov</th>
                     <th>Popis</th>
                     <th>Počet nehnuteľností</th>
-                    <th>Akcie</th>
+                    <?php if ($isAdmin) { ?>
+                        <th>Akcie</th>
+                    <?php } ?>
                 </tr>
                 </thead>
                 <tbody>
@@ -34,26 +38,31 @@
                         <td>
                             <a class="text-link"
                                href="<?= $link->url('propertyType.show', ['id' => $propertyType->id]) ?>">
-                                <?= $propertyType->name ?>
+                                <?= htmlspecialchars($propertyType->name) ?>
                             </a>
                         </td>
-                        <td><?= $propertyType->description ?? '' ?></td>
+                        <td><?= htmlspecialchars($propertyType->description ?? '') ?></td>
                         <td><?= count($propertyType->properties()) ?></td>
-                        <td>
-                            <?php if ($user->isLoggedIn()) { ?>
+
+                        <?php if ($isAdmin) { ?>
+                            <td>
                                 <div class="inline-actions">
                                     <a class="secondary-button"
                                        href="<?= $link->url('propertyType.edit', ['id' => $propertyType->id]) ?>">
                                         Upraviť
                                     </a>
 
-                                    <form action="<?= $link->url('propertyType.delete', ['id' => $propertyType->id]) ?>"
-                                          method="POST">
-                                        <button class="danger-button" type="submit">Vymazať</button>
+                                    <form
+                                        action="<?= $link->url('propertyType.delete', ['id' => $propertyType->id]) ?>"
+                                        method="POST"
+                                    >
+                                        <button class="danger-button" type="submit">
+                                            Vymazať
+                                        </button>
                                     </form>
                                 </div>
-                            <?php } ?>
-                        </td>
+                            </td>
+                        <?php } ?>
                     </tr>
                 <?php } ?>
                 </tbody>
