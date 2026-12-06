@@ -3,6 +3,8 @@
 /** @var string $contentHTML */
 /** @var \Framework\Auth\AppUser $user */
 /** @var \Framework\Support\LinkGenerator $link */
+
+$isAdmin = $user->isLoggedIn() && $user->isAdmin();
 ?>
 <!DOCTYPE html>
 <html lang="sk">
@@ -23,23 +25,29 @@
         <nav class="main-nav">
             <a href="<?= $link->url('home.index') ?>">Buy</a>
             <a href="<?= $link->url('propertyType.index') ?>">Typy</a>
-            <a href="#">Rent</a>
+
+            <?php if ($user->isLoggedIn()) { ?>
+                <a href="<?= $link->url('property.mine') ?>">Moje ponuky</a>
+            <?php } ?>
+
+            <?php if ($isAdmin) { ?>
+                <a href="<?= $link->url('admin.index') ?>">Admin</a>
+            <?php } ?>
         </nav>
 
         <div class="header-actions">
-
             <?php if ($user->isLoggedIn()) { ?>
 
-                <a
-                        class="primary-button"
-                        href="<?= $link->url('property.create') ?>"
-                >
+                <a class="primary-button" href="<?= $link->url('property.create') ?>">
                     + Add Listing
                 </a>
 
                 <span>
-            <?= e($user->getName()) ?>
-        </span>
+                    <?= e($user->getName()) ?>
+                    <?php if ($isAdmin) { ?>
+                        (admin)
+                    <?php } ?>
+                </span>
 
                 <a href="<?= $link->url('auth.logout') ?>">
                     Odhlásiť
@@ -51,15 +59,11 @@
                     Prihlásiť
                 </a>
 
-                <a
-                        class="primary-button"
-                        href="<?= $link->url('auth.register') ?>"
-                >
+                <a class="primary-button" href="<?= $link->url('auth.register') ?>">
                     Registrovať
                 </a>
 
             <?php } ?>
-
         </div>
     </header>
 
@@ -75,7 +79,10 @@
             <h3>Navigácia</h3>
             <a href="<?= $link->url('home.index') ?>">Buy</a>
             <a href="<?= $link->url('propertyType.index') ?>">Typy nehnuteľností</a>
-            <a href="#">Rent</a>
+
+            <?php if ($user->isLoggedIn()) { ?>
+                <a href="<?= $link->url('property.mine') ?>">Moje ponuky</a>
+            <?php } ?>
         </section>
 
         <section class="footer-column">
@@ -85,7 +92,16 @@
 
                 <p>
                     <?= e($user->getName()) ?>
+                    <?php if ($isAdmin) { ?>
+                        (admin)
+                    <?php } ?>
                 </p>
+
+                <?php if ($isAdmin) { ?>
+                    <a href="<?= $link->url('admin.index') ?>">
+                        Administrácia
+                    </a>
+                <?php } ?>
 
                 <a href="<?= $link->url('auth.logout') ?>">
                     Odhlásiť
@@ -102,7 +118,6 @@
                 </a>
 
             <?php } ?>
-
         </section>
 
         <section class="footer-column">
