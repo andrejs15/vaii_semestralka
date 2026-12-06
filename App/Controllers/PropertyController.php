@@ -10,19 +10,48 @@ use Framework\Http\Responses\Response;
 
 class PropertyController extends BaseController
 {
-
     public function authorize(Request $request, string $action): bool
     {
-        if(in_array($action, ['index', 'show'])) {
+        if (in_array($action, ['index', 'show'], true)) {
             return true;
         }
 
-        return $this->user->isLoggedIn();
+        if (!$this->user->isLoggedIn()) {
+            return false;
+        }
+
+        if (in_array($action, ['create', 'store', 'mine'], true)) {
+            return true;
+        }
+
+        if (in_array($action, ['edit', 'update', 'delete'], true)) {
+            $property = Property::getOne($request->value('id'));
+
+            if ($property === null) {
+                return false;
+            }
+
+            return $this->user->isAdmin()
+                || (int)$property->userId === $this->user->getId();
+        }
+
+        return false;
     }
 
     public function index(Request $request): Response
     {
         return $this->redirect($this->url('home.index'));
+    }
+
+    public function mine(Request $request): Response
+    {
+        return $this->html([
+            'properties' => Property::getAll(
+                'userId = ?',
+                [$this->user->getId()],
+                'id DESC'
+            ),
+        ]);
     }
 
     public function create(Request $request): Response
@@ -54,9 +83,10 @@ class PropertyController extends BaseController
 
         $property = new Property();
         $property->setFromRequest($request);
+        $property->userId = $this->user->getId();
         $property->save();
 
-        return $this->redirect($this->url('home.index'));
+        return $this->redirect($this->url('property.mine'));
     }
 
     public function edit(Request $request): Response
@@ -88,7 +118,7 @@ class PropertyController extends BaseController
         $property->setFromRequest($request);
         $property->save();
 
-        return $this->redirect($this->url('home.index'));
+        return $this->redirect($this->url('property.mine'));
     }
 
     public function delete(Request $request): Response
@@ -103,6 +133,6 @@ class PropertyController extends BaseController
             $property->delete();
         }
 
-        return $this->redirect($this->url('home.index'));
+        return $this->redirect($this->url('property.mine'));
     }
 }
