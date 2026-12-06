@@ -3,6 +3,8 @@
 /** @var \App\Models\Property[] $properties */
 /** @var \Framework\Support\LinkGenerator $link */
 /** @var \Framework\Auth\AppUser $user */
+
+$isAdmin = $user->isLoggedIn() && $user->isAdmin();
 ?>
 
 <main class="entity-page">
@@ -14,7 +16,7 @@
                 <p><?= nl2br(htmlspecialchars($propertyType->description ?? '')) ?></p>
             </div>
 
-            <?php if ($user->isLoggedIn()) { ?>
+            <?php if ($isAdmin) { ?>
                 <a class="primary-button"
                    href="<?= $link->url('propertyType.edit', ['id' => $propertyType->id]) ?>">
                     Upraviť typ
